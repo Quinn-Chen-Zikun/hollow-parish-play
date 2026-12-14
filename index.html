@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hollow Parish — 空洞教区</title>
+  <link rel="icon" href="data:," />
+  <script type="module" crossorigin src="./assets/index-BuwNqViI.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-D8zO5LUP.css">
+</head>
+<body>
+  <div id="game"></div>
+
+  <!-- HUD -->
+  <div id="hud" class="hidden">
+    <div id="crosshair"></div>
+    <div id="vignette"></div>
+    <div id="objective"><span class="label">目标 OBJECTIVE</span><span id="objective-text"></span></div>
+    <div id="timer" class="hidden"></div>
+    <div id="boss-bar" class="hidden"><div class="name">THE WARDEN · 典狱者</div><div class="bar"><div id="boss-fill"></div></div></div>
+    <div id="status">
+      <div id="health-wrap"><div id="health-ecg"><svg viewBox="0 0 120 30" preserveAspectRatio="none"><polyline id="ecg-line" points="" /></svg></div><div id="health-text">FINE</div></div>
+      <div id="weapon-wrap"><div id="weapon-name">HANDGUN</div><div id="ammo"><span id="ammo-mag">10</span><span class="sep">/</span><span id="ammo-res">30</span></div></div>
+      <div id="inv"><span id="inv-herb">🌿 0</span><span id="inv-grenade">✸ 0</span><span id="inv-fuse" class="hidden">⚙ FUSE</span></div>
+    </div>
+    <div id="prompt" class="hidden"></div>
+    <div id="toast"></div>
+    <div id="hitmarker"></div>
+    <canvas id="minimap" width="160" height="160"></canvas>
+  </div>
+
+  <!-- Title -->
+  <div id="title" class="screen">
+    <div class="title-inner">
+      <h1>HOLLOW PARISH</h1>
+      <h2>空 洞 教 区</h2>
+      <p class="tagline">一名调查员，一座被"回声寄生体"吞噬的山村。活下去，打开北门。</p>
+      <button id="btn-start">开始游戏 START</button>
+      <div class="controls">
+        <div><b>WASD</b> 移动　<b>Shift</b> 奔跑　<b>鼠标</b> 视角</div>
+        <div><b>右键</b> 瞄准（激光瞄准）　<b>左键</b> 射击　<b>R</b> 换弹</div>
+        <div><b>F</b> 处决踢（敌人硬直时）/ 互动　<b>1/2</b> 切换武器　<b>G</b> 投掷闪爆弹</div>
+        <div><b>H</b> 使用草药　<b>Q</b> 快速转身　<b>Esc</b> 暂停</div>
+      </div>
+      <p class="tip">提示：爆头或打腿会让敌人硬直，靠近后按 F 处决踢。红色油桶可以引爆。</p>
+    </div>
+  </div>
+
+  <div id="pause" class="screen hidden"><div class="title-inner"><h1>PAUSED</h1><button id="btn-resume">继续 RESUME</button><p class="tip">点击继续以重新锁定鼠标</p></div></div>
+  <div id="gameover" class="screen hidden"><div class="title-inner"><h1 class="red">YOU ARE DEAD</h1><p id="gameover-stats"></p><button id="btn-retry">重试 RETRY</button></div></div>
+  <div id="victory" class="screen hidden"><div class="title-inner"><h1>ESCAPED</h1><h2>你逃出了空洞教区</h2><p id="victory-stats"></p><button id="btn-again">再玩一次 PLAY AGAIN</button></div></div>
+  <div id="loading" class="screen"><div class="title-inner"><p>LOADING…</p></div></div>
+
+</body>
+</html>
