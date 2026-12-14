@@ -2,11 +2,13 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <title>Hollow Parish — 空洞教区</title>
   <link rel="icon" href="data:," />
-  <script type="module" crossorigin src="./assets/index-MSLfQJz6.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CDj-bQVj.css">
+  <script type="module" crossorigin src="./assets/index-DsrRT4em.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DMeGuGMF.css">
 </head>
 <body>
   <div id="game"></div>
@@ -25,7 +27,7 @@
       <div id="inv"><span id="inv-herb"></span><span id="inv-grenade"></span></div>
     </div>
     <div id="prompt" class="hidden"></div>
-    <div id="qte" class="hidden"><div id="qte-text"></div><div class="qbar"><div id="qte-bar"></div></div></div>
+    <div id="qte" class="hidden" data-action="qte"><div id="qte-text"></div><div class="qbar"><div id="qte-bar"></div></div></div>
     <div id="toast"></div>
     <div id="hitmarker"></div>
     <div id="dmg-dir"></div>
@@ -33,21 +35,48 @@
     <canvas id="minimap" width="160" height="160"></canvas>
     <div id="fps" class="hidden"></div>
     <div id="keys-hint">Tab 手提箱 · V 小刀 · H 回复 · G 投掷</div>
+
+    <!-- Mobile Touch HUD (visible only when body.touch-mode is active) -->
+    <div id="touch-hud">
+      <div id="touch-aim-zone" data-action="look"></div>
+      <div id="touch-joy-zone" data-action="move">
+        <div id="touch-joy"><div id="touch-joy-knob"></div></div>
+      </div>
+      <button id="tbtn-pause" class="tbtn tbtn-top" data-action="pause" type="button">暂停</button>
+      <button id="tbtn-case" class="tbtn tbtn-top" data-action="case" type="button">箱子</button>
+      <button id="tbtn-sprint" class="tbtn tbtn-sm" data-action="sprint" type="button">奔跑</button>
+      <button id="tbtn-turn" class="tbtn tbtn-sm" data-action="turn" type="button">转身</button>
+      <button id="tbtn-weapon" class="tbtn tbtn-wide" data-action="weapon" type="button"><span class="tbtn-lbl">切枪</span><span class="tbtn-badge" id="tbtn-weapon-badge"></span></button>
+      <button id="tbtn-heal" class="tbtn tbtn-sm" data-action="heal" type="button"><span class="tbtn-lbl">回复</span><span class="tbtn-badge" id="tbtn-heal-badge">×0</span></button>
+      <button id="tbtn-grenade" class="tbtn tbtn-sm" data-action="grenade" type="button"><span class="tbtn-lbl">投掷</span><span class="tbtn-badge" id="tbtn-grenade-badge">×0</span></button>
+      <button id="tbtn-reload" class="tbtn tbtn-sm" data-action="reload" type="button">换弹</button>
+      <button id="tbtn-knife" class="tbtn tbtn-sm" data-action="knife" type="button">小刀</button>
+      <button id="tbtn-aim" class="tbtn tbtn-md" data-action="aim" type="button">瞄准</button>
+      <button id="tbtn-action" class="tbtn tbtn-act" data-action="action" type="button">动作</button>
+      <button id="tbtn-fire" class="tbtn tbtn-fire" data-action="fire" type="button">开火</button>
+    </div>
   </div>
 
   <div id="letterbox"><div class="bar top"></div><div class="bar bot"></div></div>
   <div id="subtitle"></div>
-  <div id="skip-hint" class="hidden">SPACE 跳过</div>
+  <div id="skip-hint" class="hidden" data-action="skip">SPACE 跳过</div>
+  <button id="touch-skip" class="hidden" data-action="skip" type="button">跳过过场 SKIP</button>
   <div id="chapter-card"><div id="card-title"></div><div id="card-sub"></div></div>
   <div id="fade"></div>
 
   <!-- Attaché case -->
   <div id="case" class="overlay hidden">
     <div class="case-wrap">
-      <div class="case-title">手提箱 · ATTACHÉ CASE</div>
+      <div class="case-head">
+        <div class="case-title">手提箱 · ATTACHÉ CASE</div>
+        <div class="case-top-btns">
+          <button id="case-rotate-drag" type="button">旋转 ↻</button>
+          <button id="case-close" type="button">关闭 ✕</button>
+        </div>
+      </div>
       <div class="case-body">
         <div id="case-grid"></div>
-        <div class="case-side">
+        <div class="case-side" id="case-side">
           <div id="case-info"></div>
           <div id="case-btns"></div>
           <div id="case-keys"></div>
@@ -120,6 +149,11 @@
       <label>自动降低画质（帧率低时） <input id="set-autoq" type="checkbox" /></label>
       <label>显示帧率 <input id="set-fps" type="checkbox" /></label>
       <label>难度（新游戏生效） <select id="set-diff"><option value="easy">简单</option><option value="normal">普通</option><option value="pro">专家</option></select></label>
+      <label>触屏模式 <select id="opt-touch-mode"><option value="auto">自动（移动端开启）</option><option value="on">开启</option><option value="off">关闭</option></select></label>
+      <label>触屏视角灵敏度 <input id="opt-touch-sens" type="range" min="0.4" max="2.4" step="0.05" /></label>
+      <label>触屏辅助瞄准 <input id="opt-aim-assist" type="checkbox" /></label>
+      <label>陀螺仪瞄准 <input id="opt-gyro" type="checkbox" /></label>
+      <label>陀螺仪灵敏度 <input id="opt-gyro-sens" type="range" min="0.3" max="2.5" step="0.05" /></label>
       <button id="btn-settings-close">返回 BACK</button>
     </div>
   </div>
