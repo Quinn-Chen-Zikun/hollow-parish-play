@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Hollow Parish — 空洞教区</title>
   <link rel="icon" href="data:," />
-  <script type="module" crossorigin src="./assets/index-Bxri0wsd.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-3gOfuvRU.css">
+  <script type="module" crossorigin src="./assets/index-DSxyyYKD.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-2fNtV9Yt.css">
 </head>
 <body>
   <div id="game"></div>
@@ -65,6 +65,26 @@
     </div>
   </div>
 
+  <!-- Save slots -->
+  <div id="slots" class="overlay hidden">
+    <div class="slots-wrap">
+      <div class="shop-title" id="slots-title">存档</div>
+      <div class="slots-hint">存档保存在本浏览器里。换电脑或换浏览器时，用「导出」生成存档码或 .hpsave 文件，再到另一边「导入」。</div>
+      <div id="slots-list"></div>
+      <div id="slots-io" class="hidden">
+        <div id="slots-msg"></div>
+        <textarea id="slots-text" spellcheck="false"></textarea>
+        <div class="io-btns">
+          <button id="slots-io-copy" class="exp">复制</button><button id="slots-io-dl" class="exp">下载 .hpsave</button>
+          <button id="slots-io-file" class="imp">选择文件…</button><button id="slots-io-ok" class="imp primary">确认导入</button>
+          <button id="slots-io-cancel">关闭</button>
+        </div>
+        <input type="file" id="slots-file" accept=".hpsave,.txt" hidden />
+      </div>
+      <button id="slots-close">返回 (Esc)</button>
+    </div>
+  </div>
+
   <!-- Title -->
   <div id="title" class="screen">
     <div class="title-inner">
@@ -72,7 +92,9 @@
       <h2>空 洞 教 区</h2>
       <p class="tagline">一名调查员，一座被"回声寄生体"吞噬的山村，和山顶那座不该再响起的钟。</p>
       <button id="btn-continue" class="hidden">继续游戏 CONTINUE</button>
+      <div id="continue-info"></div>
       <button id="btn-start">新游戏 NEW GAME</button>
+      <button id="btn-load" class="hidden">读取存档 LOAD</button>
       <button class="btn-settings">设置 SETTINGS</button>
       <div class="controls">
         <div><b>WASD</b> 移动　<b>Shift</b> 奔跑　<b>鼠标</b> 视角　<b>Q</b> 快速转身</div>
@@ -97,8 +119,8 @@
     </div>
   </div>
 
-  <div id="pause" class="screen hidden"><div class="title-inner"><h1>PAUSED</h1><p id="pause-stats" class="tip"></p><button id="btn-resume">继续 RESUME</button><button class="btn-settings">设置 SETTINGS</button><button id="btn-title2">返回标题 TITLE</button></div></div>
-  <div id="gameover" class="screen hidden"><div class="title-inner"><h1 class="red">YOU ARE DEAD</h1><button id="btn-retry">从检查点继续 RETRY</button><button id="btn-title">返回标题 TITLE</button></div></div>
+  <div id="pause" class="screen hidden"><div class="title-inner"><h1>PAUSED</h1><p id="pause-stats" class="tip"></p><button id="btn-resume">继续 RESUME</button><button id="btn-load2">读取存档 LOAD</button><button class="btn-settings">设置 SETTINGS</button><button id="btn-title2">返回标题 TITLE</button></div></div>
+  <div id="gameover" class="screen hidden"><div class="title-inner"><h1 class="red">YOU ARE DEAD</h1><button id="btn-retry">从检查点继续 RETRY</button><button id="btn-load3">读取存档 LOAD</button><button id="btn-title">返回标题 TITLE</button></div></div>
   <div id="victory" class="screen hidden"><div class="title-inner"><h1>THE BELLS ARE SILENT</h1><h2>钟 声 停 了</h2><div id="rank-wrap">RANK <span id="rank">A</span></div><p id="victory-stats"></p><button id="btn-again">再玩一次 PLAY AGAIN</button></div></div>
   <div id="loading" class="screen"><div class="title-inner"><p>LOADING…</p></div></div>
 
