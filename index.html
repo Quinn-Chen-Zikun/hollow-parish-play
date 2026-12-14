@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Hollow Parish — 空洞教区</title>
   <link rel="icon" href="data:," />
-  <script type="module" crossorigin src="./assets/index-CFdriwnL.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-q6IEreKA.css">
+  <script type="module" crossorigin src="./assets/index-C8sXbgx3.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CDj-bQVj.css">
 </head>
 <body>
   <div id="game"></div>
@@ -31,6 +31,7 @@
     <div id="dmg-dir"></div>
     <div id="save-msg">✦ 进度已保存</div>
     <canvas id="minimap" width="160" height="160"></canvas>
+    <div id="fps" class="hidden"></div>
     <div id="keys-hint">Tab 手提箱 · V 小刀 · H 回复 · G 投掷</div>
   </div>
 
@@ -116,6 +117,8 @@
       <label>主音量 <input id="set-vol" type="range" min="0" max="1" step="0.05" /></label>
       <label>音乐音量 <input id="set-music" type="range" min="0" max="1" step="0.05" /></label>
       <label>画质 <select id="set-quality"><option value="high">高（泛光+阴影）</option><option value="medium">中</option><option value="low">低（性能优先）</option></select></label>
+      <label>自动降低画质（帧率低时） <input id="set-autoq" type="checkbox" /></label>
+      <label>显示帧率 <input id="set-fps" type="checkbox" /></label>
       <label>难度（新游戏生效） <select id="set-diff"><option value="easy">简单</option><option value="normal">普通</option><option value="pro">专家</option></select></label>
       <button id="btn-settings-close">返回 BACK</button>
     </div>
