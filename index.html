@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Hollow Parish — 空洞教区</title>
   <link rel="icon" href="data:," />
-  <script type="module" crossorigin src="./assets/index-BuwNqViI.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-D8zO5LUP.css">
+  <script type="module" crossorigin src="./assets/index-Bxri0wsd.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-3gOfuvRU.css">
 </head>
 <body>
   <div id="game"></div>
@@ -14,19 +14,55 @@
   <!-- HUD -->
   <div id="hud" class="hidden">
     <div id="crosshair"></div>
-    <div id="vignette"></div>
+    <div id="scope" class="hidden"><div class="ring"></div><div class="h"></div><div class="v"></div></div>
     <div id="objective"><span class="label">目标 OBJECTIVE</span><span id="objective-text"></span></div>
+    <div id="hud-money"></div>
     <div id="timer" class="hidden"></div>
-    <div id="boss-bar" class="hidden"><div class="name">THE WARDEN · 典狱者</div><div class="bar"><div id="boss-fill"></div></div></div>
+    <div id="boss-bar" class="hidden"><div class="name" id="boss-name"></div><div class="bar"><div id="boss-fill"></div></div></div>
     <div id="status">
       <div id="health-wrap"><div id="health-ecg"><svg viewBox="0 0 120 30" preserveAspectRatio="none"><polyline id="ecg-line" points="" /></svg></div><div id="health-text">FINE</div></div>
-      <div id="weapon-wrap"><div id="weapon-name">HANDGUN</div><div id="ammo"><span id="ammo-mag">10</span><span class="sep">/</span><span id="ammo-res">30</span></div></div>
-      <div id="inv"><span id="inv-herb">🌿 0</span><span id="inv-grenade">✸ 0</span><span id="inv-fuse" class="hidden">⚙ FUSE</span></div>
+      <div id="weapon-wrap"><div id="weapon-name"></div><div id="ammo"><span id="ammo-mag">10</span><span class="sep">/</span><span id="ammo-res">30</span></div></div>
+      <div id="inv"><span id="inv-herb"></span><span id="inv-grenade"></span></div>
     </div>
     <div id="prompt" class="hidden"></div>
+    <div id="qte" class="hidden"><div id="qte-text"></div><div class="qbar"><div id="qte-bar"></div></div></div>
     <div id="toast"></div>
     <div id="hitmarker"></div>
+    <div id="dmg-dir"></div>
+    <div id="save-msg">✦ 进度已保存</div>
     <canvas id="minimap" width="160" height="160"></canvas>
+    <div id="keys-hint">Tab 手提箱 · V 小刀 · H 回复 · G 投掷</div>
+  </div>
+
+  <div id="letterbox"><div class="bar top"></div><div class="bar bot"></div></div>
+  <div id="subtitle"></div>
+  <div id="skip-hint" class="hidden">SPACE 跳过</div>
+  <div id="chapter-card"><div id="card-title"></div><div id="card-sub"></div></div>
+  <div id="fade"></div>
+
+  <!-- Attaché case -->
+  <div id="case" class="overlay hidden">
+    <div class="case-wrap">
+      <div class="case-title">手提箱 · ATTACHÉ CASE</div>
+      <div class="case-body">
+        <div id="case-grid"></div>
+        <div class="case-side">
+          <div id="case-info"></div>
+          <div id="case-btns"></div>
+          <div id="case-keys"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Trader -->
+  <div id="shop" class="overlay hidden">
+    <div class="shop-wrap">
+      <div class="shop-head"><div><div class="shop-title">提灯商人 · THE LAMPWRIGHT</div><div id="shop-line"></div></div><div id="shop-money"></div></div>
+      <div id="shop-tabs"><button data-tab="buy">购买</button><button data-tab="sell">出售</button><button data-tab="upgrade">改造</button></div>
+      <div id="shop-body"></div>
+      <button id="shop-close">离开 (Esc)</button>
+    </div>
   </div>
 
   <!-- Title -->
@@ -34,21 +70,36 @@
     <div class="title-inner">
       <h1>HOLLOW PARISH</h1>
       <h2>空 洞 教 区</h2>
-      <p class="tagline">一名调查员，一座被"回声寄生体"吞噬的山村。活下去，打开北门。</p>
-      <button id="btn-start">开始游戏 START</button>
+      <p class="tagline">一名调查员，一座被"回声寄生体"吞噬的山村，和山顶那座不该再响起的钟。</p>
+      <button id="btn-continue" class="hidden">继续游戏 CONTINUE</button>
+      <button id="btn-start">新游戏 NEW GAME</button>
+      <button class="btn-settings">设置 SETTINGS</button>
       <div class="controls">
-        <div><b>WASD</b> 移动　<b>Shift</b> 奔跑　<b>鼠标</b> 视角</div>
-        <div><b>右键</b> 瞄准（激光瞄准）　<b>左键</b> 射击　<b>R</b> 换弹</div>
-        <div><b>F</b> 处决踢（敌人硬直时）/ 互动　<b>1/2</b> 切换武器　<b>G</b> 投掷闪爆弹</div>
-        <div><b>H</b> 使用草药　<b>Q</b> 快速转身　<b>Esc</b> 暂停</div>
+        <div><b>WASD</b> 移动　<b>Shift</b> 奔跑　<b>鼠标</b> 视角　<b>Q</b> 快速转身</div>
+        <div><b>右键</b> 瞄准　<b>左键</b> 射击　<b>R</b> 换弹　<b>1-4</b> 切换武器　<b>V</b> 小刀</div>
+        <div><b>F</b> 体术 / 互动 / 拾取　<b>Tab</b> 手提箱　<b>H</b> 快速回复　<b>G</b> 投掷物</div>
+        <div><b>SPACE</b> 快速反应（QTE）/ 跳过过场</div>
       </div>
-      <p class="tip">提示：爆头或打腿会让敌人硬直，靠近后按 F 处决踢。红色油桶可以引爆。</p>
+      <p class="tip">提示：爆头让敌人捂头硬直 → F 回旋踢；打腿让敌人跪地 → F 膝撞；倒地的敌人可以 F 补刀。<br/>灯龛可以存档，提灯商人出售武器与改造。</p>
     </div>
   </div>
 
-  <div id="pause" class="screen hidden"><div class="title-inner"><h1>PAUSED</h1><button id="btn-resume">继续 RESUME</button><p class="tip">点击继续以重新锁定鼠标</p></div></div>
-  <div id="gameover" class="screen hidden"><div class="title-inner"><h1 class="red">YOU ARE DEAD</h1><p id="gameover-stats"></p><button id="btn-retry">重试 RETRY</button></div></div>
-  <div id="victory" class="screen hidden"><div class="title-inner"><h1>ESCAPED</h1><h2>你逃出了空洞教区</h2><p id="victory-stats"></p><button id="btn-again">再玩一次 PLAY AGAIN</button></div></div>
+  <div id="settings" class="screen hidden">
+    <div class="title-inner settings-inner">
+      <h1 class="small">SETTINGS</h1>
+      <label>鼠标灵敏度 <input id="set-sens" type="range" min="0.3" max="2.5" step="0.05" /></label>
+      <label>反转 Y 轴 <input id="set-invert" type="checkbox" /></label>
+      <label>主音量 <input id="set-vol" type="range" min="0" max="1" step="0.05" /></label>
+      <label>音乐音量 <input id="set-music" type="range" min="0" max="1" step="0.05" /></label>
+      <label>画质 <select id="set-quality"><option value="high">高（泛光+阴影）</option><option value="medium">中</option><option value="low">低（性能优先）</option></select></label>
+      <label>难度（新游戏生效） <select id="set-diff"><option value="easy">简单</option><option value="normal">普通</option><option value="pro">专家</option></select></label>
+      <button id="btn-settings-close">返回 BACK</button>
+    </div>
+  </div>
+
+  <div id="pause" class="screen hidden"><div class="title-inner"><h1>PAUSED</h1><p id="pause-stats" class="tip"></p><button id="btn-resume">继续 RESUME</button><button class="btn-settings">设置 SETTINGS</button><button id="btn-title2">返回标题 TITLE</button></div></div>
+  <div id="gameover" class="screen hidden"><div class="title-inner"><h1 class="red">YOU ARE DEAD</h1><button id="btn-retry">从检查点继续 RETRY</button><button id="btn-title">返回标题 TITLE</button></div></div>
+  <div id="victory" class="screen hidden"><div class="title-inner"><h1>THE BELLS ARE SILENT</h1><h2>钟 声 停 了</h2><div id="rank-wrap">RANK <span id="rank">A</span></div><p id="victory-stats"></p><button id="btn-again">再玩一次 PLAY AGAIN</button></div></div>
   <div id="loading" class="screen"><div class="title-inner"><p>LOADING…</p></div></div>
 
 </body>
