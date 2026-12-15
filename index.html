@@ -7,15 +7,15 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <title>Hollow Parish — 空洞教区</title>
   <link rel="icon" href="data:," />
-  <script type="module" crossorigin src="./assets/index-CC4YPS1t.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-1-ACxYbu.css">
+  <script type="module" crossorigin src="./assets/index-CHG8ON-_.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BSBt-fmv.css">
 </head>
 <body>
   <div id="game"></div>
 
   <!-- HUD -->
   <div id="hud" class="hidden">
-    <div id="crosshair"></div>
+    <div id="crosshair"><span class="ch-t"></span><span class="ch-b"></span><span class="ch-l"></span><span class="ch-r"></span><span class="ch-dot"></span></div>
     <div id="scope" class="hidden"><div class="ring"></div><div class="h"></div><div class="v"></div></div>
     <div id="objective"><span class="label">目标 OBJECTIVE</span><span id="objective-text"></span></div>
     <div id="hud-money"></div>
@@ -34,7 +34,8 @@
     <div id="save-msg">✦ 进度已保存</div>
     <canvas id="minimap" width="160" height="160"></canvas>
     <div id="fps" class="hidden"></div>
-    <div id="aim-badge" class="hidden">瞄准锁定 · E 取消 · 点按/J/Space 开火</div>
+    <div id="aim-badge" class="hidden">瞄准锁定 · E 取消 · 轻点/空格/J 射击</div>
+    <div id="lock-hint" class="hidden">轻点画面锁定单指触控板视角 · 空格/J 可直接射击 · 按 L 切免锁</div>
     <div id="keys-hint">Tab 手提箱 · V 小刀 · H 回复 · G 投掷</div>
 
     <!-- Mobile Touch HUD (visible only when body.touch-mode is active) -->
@@ -158,6 +159,8 @@
       <label>Mac 无鼠标模式 <select id="opt-mac-mode"><option value="auto">自动（macOS 开启）</option><option value="on">开启</option><option value="off">关闭</option></select></label>
       <label>触控板/方向键灵敏度 <input id="opt-trackpad-sens" type="range" min="0.4" max="2.4" step="0.05" /></label>
       <label>双指滑触控板转动视角 <input id="opt-wheel-look" type="checkbox" /></label>
+      <label>Mac 视角方式 <select id="opt-mac-look"><option value="lock">单指锁定触控板（推荐）</option><option value="free">免锁定悬停 / 双指</option></select></label>
+      <label>反转双指滚动方向（自然滚动） <input id="opt-natural-scroll" type="checkbox" /></label>
       <label>触屏模式 <select id="opt-touch-mode"><option value="auto">自动（移动端开启）</option><option value="on">开启</option><option value="off">关闭</option></select></label>
       <label>触屏视角灵敏度 <input id="opt-touch-sens" type="range" min="0.4" max="2.4" step="0.05" /></label>
       <label>辅助瞄准（触屏 / Mac 无鼠标） <input id="opt-aim-assist" type="checkbox" /></label>
