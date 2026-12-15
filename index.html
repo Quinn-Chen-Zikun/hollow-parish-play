@@ -7,8 +7,8 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <title>Hollow Parish — 空洞教区</title>
   <link rel="icon" href="data:," />
-  <script type="module" crossorigin src="./assets/index-CHG8ON-_.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BSBt-fmv.css">
+  <script type="module" crossorigin src="./assets/index-gRcLx65Z.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BvE0XFnC.css">
 </head>
 <body>
   <div id="game"></div>
@@ -118,30 +118,51 @@
     </div>
   </div>
 
-  <!-- Title -->
+  <!-- Field Manual / Interactive Controls Tutorial -->
+  <div id="tutorial" class="overlay hidden"></div>
+
+  <!-- Title (Classic Survival-Horror Asymmetric Layout) -->
   <div id="title" class="screen">
-    <div class="title-inner">
-      <h1>HOLLOW PARISH</h1>
-      <h2>空 洞 教 区</h2>
-      <p class="tagline">一名调查员，一座被"回声寄生体"吞噬的山村，和山顶那座不该再响起的钟。</p>
-      <button id="btn-continue" class="hidden">继续游戏 CONTINUE</button>
-      <div id="continue-info"></div>
-      <button id="btn-start">新游戏 NEW GAME</button>
-      <button id="btn-load" class="hidden">读取存档 LOAD</button>
-      <div id="cloud-info"></div>
-      <div id="mode-switch">
-        <button type="button" data-mode="desktop">标准键鼠</button>
-        <button type="button" data-mode="mac">Mac 无鼠标</button>
-        <button type="button" data-mode="mobile">触屏手游</button>
+    <div class="title-vignette" aria-hidden="true"></div>
+    <div class="title-left">
+      <div class="title-brand">
+        <div class="title-eyebrow">CHAPTERS I – II · SURVIVAL HORROR</div>
+        <h1>HOLLOW PARISH</h1>
+        <div class="title-rule"></div>
+        <h2>空 洞 教 区</h2>
       </div>
-      <button class="btn-settings">设置 SETTINGS</button>
-      <div class="controls" id="title-controls">
-        <div><b>WASD</b> 移动　<b>Shift</b> 奔跑　<b>鼠标</b> 视角　<b>Q</b> 快速转身</div>
-        <div><b>右键</b> 瞄准　<b>左键</b> 射击　<b>R</b> 换弹　<b>1-4</b> 切换武器　<b>V</b> 小刀</div>
-        <div><b>F</b> 体术 / 互动 / 拾取　<b>Tab</b> 手提箱　<b>H</b> 快速回复　<b>G</b> 投掷物</div>
-        <div><b>SPACE</b> 快速反应（QTE）/ 跳过过场</div>
+      <nav class="title-menu" id="title-menu" aria-label="主菜单">
+        <button id="btn-continue" class="menu-item hidden" type="button">
+          <span class="mi-zh">继续游戏</span><span class="mi-en">CONTINUE</span>
+          <span id="continue-info" class="mi-sub"></span>
+        </button>
+        <button id="btn-start" class="menu-item selected" type="button">
+          <span class="mi-zh">开始新游戏</span><span class="mi-en">NEW GAME</span>
+        </button>
+        <button id="btn-load" class="menu-item hidden" type="button">
+          <span class="mi-zh">读取存档</span><span class="mi-en">LOAD GAME</span>
+        </button>
+        <button class="menu-item btn-settings" type="button">
+          <span class="mi-zh">游戏设置</span><span class="mi-en">SETTINGS</span>
+        </button>
+      </nav>
+      <div class="title-footer-left">
+        <span class="title-ver">VER 0.9.5</span>
+        <div id="cloud-info"></div>
       </div>
-      <p class="tip">提示：爆头让敌人捂头硬直 → F 回旋踢；打腿让敌人跪地 → F 膝撞；倒地的敌人可以 F 补刀。<br/>灯龛可以存档，提灯商人出售武器与改造。</p>
+    </div>
+    <div class="title-tut-dock">
+      <button id="btn-tutorial" type="button" title="点击打开交互式按键与操控图解教程">
+        <svg class="tut-ic" viewBox="0 0 28 18" fill="none" aria-hidden="true">
+          <rect x="1" y="1" width="26" height="16" rx="2.5" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M4.5 5.5h2M8.5 5.5h2M12.5 5.5h2M16.5 5.5h2M20.5 5.5h3M4.5 9h3M9.5 9h2M13.5 9h2M17.5 9h2M21.5 9h2M6 12.5h11M19.5 12.5h4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+        <span class="tut-btn-text">
+          <span class="tut-btn-zh">操作教程</span>
+          <span class="tut-btn-en">CONTROLS GUIDE</span>
+        </span>
+        <span id="tut-mode-pill">Mac 无鼠标</span>
+      </button>
     </div>
   </div>
 
@@ -170,7 +191,7 @@
     </div>
   </div>
 
-  <div id="pause" class="screen hidden"><div class="title-inner"><h1>PAUSED</h1><p id="pause-stats" class="tip"></p><button id="btn-resume">继续 RESUME</button><button id="btn-load2">读取存档 LOAD</button><button class="btn-settings">设置 SETTINGS</button><button id="btn-title2">返回标题 TITLE</button></div></div>
+  <div id="pause" class="screen hidden"><div class="title-inner"><h1>PAUSED</h1><p id="pause-stats" class="tip"></p><button id="btn-resume">继续 RESUME</button><button id="btn-load2">读取存档 LOAD</button><button id="btn-pause-tutorial">操作教程 CONTROLS</button><button class="btn-settings">设置 SETTINGS</button><button id="btn-title2">返回标题 TITLE</button></div></div>
   <div id="gameover" class="screen hidden"><div class="title-inner"><h1 class="red">YOU ARE DEAD</h1><button id="btn-retry">从检查点继续 RETRY</button><button id="btn-load3">读取存档 LOAD</button><button id="btn-title">返回标题 TITLE</button></div></div>
   <div id="victory" class="screen hidden"><div class="title-inner"><h1>THE BELLS ARE SILENT</h1><h2>钟 声 停 了</h2><div id="rank-wrap">RANK <span id="rank">A</span></div><p id="victory-stats"></p><button id="btn-again">再玩一次 PLAY AGAIN</button></div></div>
   <div id="loading" class="screen"><div class="title-inner"><p>LOADING…</p></div></div>
