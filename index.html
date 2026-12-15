@@ -7,7 +7,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <title>Hollow Parish — 空洞教区</title>
   <link rel="icon" href="data:," />
-  <script type="module" crossorigin src="./assets/index-gRcLx65Z.js"></script>
+  <script type="module" crossorigin src="./assets/index-BlkRCovq.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-BvE0XFnC.css">
 </head>
 <body>
@@ -34,7 +34,7 @@
     <div id="save-msg">✦ 进度已保存</div>
     <canvas id="minimap" width="160" height="160"></canvas>
     <div id="fps" class="hidden"></div>
-    <div id="aim-badge" class="hidden">瞄准锁定 · E 取消 · 轻点/空格/J 射击</div>
+    <div id="aim-badge" class="hidden">精确变焦 · E 取消 · 轻点/空格射击</div>
     <div id="lock-hint" class="hidden">轻点画面锁定单指触控板视角 · 空格/J 可直接射击 · 按 L 切免锁</div>
     <div id="keys-hint">Tab 手提箱 · V 小刀 · H 回复 · G 投掷</div>
 
@@ -147,7 +147,7 @@
         </button>
       </nav>
       <div class="title-footer-left">
-        <span class="title-ver">VER 0.9.5</span>
+        <span class="title-ver">VER 0.9.6</span>
         <div id="cloud-info"></div>
       </div>
     </div>
@@ -178,9 +178,9 @@
       <label>显示帧率 <input id="set-fps" type="checkbox" /></label>
       <label>难度（新游戏生效） <select id="set-diff"><option value="easy">简单</option><option value="normal">普通</option><option value="pro">专家</option></select></label>
       <label>Mac 无鼠标模式 <select id="opt-mac-mode"><option value="auto">自动（macOS 开启）</option><option value="on">开启</option><option value="off">关闭</option></select></label>
-      <label>触控板/方向键灵敏度 <input id="opt-trackpad-sens" type="range" min="0.4" max="2.4" step="0.05" /></label>
-      <label>双指滑触控板转动视角 <input id="opt-wheel-look" type="checkbox" /></label>
-      <label>Mac 视角方式 <select id="opt-mac-look"><option value="lock">单指锁定触控板（推荐）</option><option value="free">免锁定悬停 / 双指</option></select></label>
+      <label>Mac 单指视角灵敏度 <input id="opt-trackpad-sens" type="range" min="0.4" max="2.4" step="0.05" /></label>
+      <label>允许双指滚动转动视角（默认关闭，改用双指切枪） <input id="opt-wheel-look" type="checkbox" /></label>
+      <label>Mac 视角方式 <select id="opt-mac-look"><option value="lock">单指智能锁定（未锁定也可单指转）</option><option value="free">纯免锁定单指划动</option></select></label>
       <label>反转双指滚动方向（自然滚动） <input id="opt-natural-scroll" type="checkbox" /></label>
       <label>触屏模式 <select id="opt-touch-mode"><option value="auto">自动（移动端开启）</option><option value="on">开启</option><option value="off">关闭</option></select></label>
       <label>触屏视角灵敏度 <input id="opt-touch-sens" type="range" min="0.4" max="2.4" step="0.05" /></label>
