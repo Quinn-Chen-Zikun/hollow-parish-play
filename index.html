@@ -7,8 +7,8 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <title>Hollow Parish — 空洞教区</title>
   <link rel="icon" href="data:," />
-  <script type="module" crossorigin src="./assets/index-DsrRT4em.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DMeGuGMF.css">
+  <script type="module" crossorigin src="./assets/index-CC4YPS1t.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-1-ACxYbu.css">
 </head>
 <body>
   <div id="game"></div>
@@ -34,6 +34,7 @@
     <div id="save-msg">✦ 进度已保存</div>
     <canvas id="minimap" width="160" height="160"></canvas>
     <div id="fps" class="hidden"></div>
+    <div id="aim-badge" class="hidden">瞄准锁定 · E 取消 · 点按/J/Space 开火</div>
     <div id="keys-hint">Tab 手提箱 · V 小刀 · H 回复 · G 投掷</div>
 
     <!-- Mobile Touch HUD (visible only when body.touch-mode is active) -->
@@ -127,8 +128,13 @@
       <button id="btn-start">新游戏 NEW GAME</button>
       <button id="btn-load" class="hidden">读取存档 LOAD</button>
       <div id="cloud-info"></div>
+      <div id="mode-switch">
+        <button type="button" data-mode="desktop">标准键鼠</button>
+        <button type="button" data-mode="mac">Mac 无鼠标</button>
+        <button type="button" data-mode="mobile">触屏手游</button>
+      </div>
       <button class="btn-settings">设置 SETTINGS</button>
-      <div class="controls">
+      <div class="controls" id="title-controls">
         <div><b>WASD</b> 移动　<b>Shift</b> 奔跑　<b>鼠标</b> 视角　<b>Q</b> 快速转身</div>
         <div><b>右键</b> 瞄准　<b>左键</b> 射击　<b>R</b> 换弹　<b>1-4</b> 切换武器　<b>V</b> 小刀</div>
         <div><b>F</b> 体术 / 互动 / 拾取　<b>Tab</b> 手提箱　<b>H</b> 快速回复　<b>G</b> 投掷物</div>
@@ -149,9 +155,12 @@
       <label>自动降低画质（帧率低时） <input id="set-autoq" type="checkbox" /></label>
       <label>显示帧率 <input id="set-fps" type="checkbox" /></label>
       <label>难度（新游戏生效） <select id="set-diff"><option value="easy">简单</option><option value="normal">普通</option><option value="pro">专家</option></select></label>
+      <label>Mac 无鼠标模式 <select id="opt-mac-mode"><option value="auto">自动（macOS 开启）</option><option value="on">开启</option><option value="off">关闭</option></select></label>
+      <label>触控板/方向键灵敏度 <input id="opt-trackpad-sens" type="range" min="0.4" max="2.4" step="0.05" /></label>
+      <label>双指滑触控板转动视角 <input id="opt-wheel-look" type="checkbox" /></label>
       <label>触屏模式 <select id="opt-touch-mode"><option value="auto">自动（移动端开启）</option><option value="on">开启</option><option value="off">关闭</option></select></label>
       <label>触屏视角灵敏度 <input id="opt-touch-sens" type="range" min="0.4" max="2.4" step="0.05" /></label>
-      <label>触屏辅助瞄准 <input id="opt-aim-assist" type="checkbox" /></label>
+      <label>辅助瞄准（触屏 / Mac 无鼠标） <input id="opt-aim-assist" type="checkbox" /></label>
       <label>陀螺仪瞄准 <input id="opt-gyro" type="checkbox" /></label>
       <label>陀螺仪灵敏度 <input id="opt-gyro-sens" type="range" min="0.3" max="2.5" step="0.05" /></label>
       <button id="btn-settings-close">返回 BACK</button>
