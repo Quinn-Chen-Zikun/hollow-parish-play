@@ -7,8 +7,8 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <title>Hollow Parish — 空洞教区</title>
   <link rel="icon" href="data:," />
-  <script type="module" crossorigin src="./assets/index-BlkRCovq.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BvE0XFnC.css">
+  <script type="module" crossorigin src="./assets/index-Bqyn8zi8.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DeA4MeFK.css">
 </head>
 <body>
   <div id="game"></div>
@@ -18,6 +18,10 @@
     <div id="crosshair"><span class="ch-t"></span><span class="ch-b"></span><span class="ch-l"></span><span class="ch-r"></span><span class="ch-dot"></span></div>
     <div id="scope" class="hidden"><div class="ring"></div><div class="h"></div><div class="v"></div></div>
     <div id="objective"><span class="label">目标 OBJECTIVE</span><span id="objective-text"></span></div>
+    <button id="partner-hud" class="hidden" type="button" title="按 X 切换克拉拉 跟随 / 待命">
+      <div class="ph-top"><span class="ph-name">克拉拉 · CLARA</span><span id="partner-state">跟随 · X 待命</span></div>
+      <div class="ph-bar"><div id="partner-hp"></div></div>
+    </button>
     <div id="hud-money"></div>
     <div id="timer" class="hidden"></div>
     <div id="boss-bar" class="hidden"><div class="name" id="boss-name"></div><div class="bar"><div id="boss-fill"></div></div></div>
@@ -126,7 +130,7 @@
     <div class="title-vignette" aria-hidden="true"></div>
     <div class="title-left">
       <div class="title-brand">
-        <div class="title-eyebrow">CHAPTERS I – II · SURVIVAL HORROR</div>
+        <div class="title-eyebrow">CHAPTERS I – V · SURVIVAL HORROR</div>
         <h1>HOLLOW PARISH</h1>
         <div class="title-rule"></div>
         <h2>空 洞 教 区</h2>
@@ -146,8 +150,21 @@
           <span class="mi-zh">游戏设置</span><span class="mi-en">SETTINGS</span>
         </button>
       </nav>
+      <div class="title-setup" id="title-setup">
+        <div class="ts-row" id="title-diff" role="group" aria-label="难度选择">
+          <span class="ts-lbl">难度</span>
+          <button type="button" data-diff="easy">Easy</button>
+          <button type="button" data-diff="middle" class="active">Middle</button>
+          <button type="button" data-diff="hard">Hard</button>
+        </div>
+        <div class="ts-row" id="title-partner" role="group" aria-label="搭档设置">
+          <span class="ts-lbl">同行</span>
+          <button type="button" data-partner="on" class="active">搭档 · 克拉拉</button>
+          <button type="button" data-partner="off">单人独行</button>
+        </div>
+      </div>
       <div class="title-footer-left">
-        <span class="title-ver">VER 0.9.6</span>
+        <span class="title-ver">VER 1.0.0</span>
         <div id="cloud-info"></div>
       </div>
     </div>
@@ -176,7 +193,8 @@
       <label>画质 <select id="set-quality"><option value="high">高（泛光+阴影）</option><option value="medium">中</option><option value="low">低（性能优先）</option></select></label>
       <label>自动降低画质（帧率低时） <input id="set-autoq" type="checkbox" /></label>
       <label>显示帧率 <input id="set-fps" type="checkbox" /></label>
-      <label>难度（新游戏生效） <select id="set-diff"><option value="easy">简单</option><option value="normal">普通</option><option value="pro">专家</option></select></label>
+      <label>难度（新游戏生效） <select id="set-diff"><option value="easy">Easy · 简单</option><option value="middle">Middle · 中等</option><option value="hard">Hard · 困难</option></select></label>
+      <label>搭档克拉拉同行（新章节/新游戏生效） <input id="opt-partner" type="checkbox" /></label>
       <label>Mac 无鼠标模式 <select id="opt-mac-mode"><option value="auto">自动（macOS 开启）</option><option value="on">开启</option><option value="off">关闭</option></select></label>
       <label>Mac 单指视角灵敏度 <input id="opt-trackpad-sens" type="range" min="0.4" max="2.4" step="0.05" /></label>
       <label>允许双指滚动转动视角（默认关闭，改用双指切枪） <input id="opt-wheel-look" type="checkbox" /></label>
