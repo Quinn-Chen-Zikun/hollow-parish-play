@@ -7,8 +7,8 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <title>Hollow Parish — 空洞教区</title>
   <link rel="icon" href="data:," />
-  <script type="module" crossorigin src="./assets/index-BnXGZnuM.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-B3q15oCC.css">
+  <script type="module" crossorigin src="./assets/index-CLtflxMx.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-D9GchlQ8.css">
 </head>
 <body>
   <div id="game"></div>
@@ -85,6 +85,7 @@
       <div class="case-head">
         <div class="case-title">手提箱 · ATTACHÉ CASE</div>
         <div class="case-top-btns">
+          <button id="case-sort" type="button" title="自动整理手提箱 (Z)">整理 ⇅</button>
           <button id="case-rotate-drag" type="button">旋转 ↻</button>
           <button id="case-close" type="button">关闭 ✕</button>
         </div>
@@ -104,7 +105,7 @@
   <div id="shop" class="overlay hidden">
     <div class="shop-wrap">
       <div class="shop-head"><div><div class="shop-title">提灯商人 · THE LAMPWRIGHT</div><div id="shop-line"></div></div><div id="shop-money"></div></div>
-      <div id="shop-tabs"><button data-tab="buy">购买</button><button data-tab="sell">出售</button><button data-tab="upgrade">改造</button></div>
+      <div id="shop-tabs"><button data-tab="buy">购买</button><button data-tab="sell">出售</button><button data-tab="upgrade">改造</button><button data-tab="requests">悬赏</button></div>
       <div id="shop-body"></div>
       <button id="shop-close">离开 (Esc)</button>
     </div>
@@ -196,7 +197,7 @@
         </div>
       </div>
       <div class="title-footer-left">
-        <span class="title-ver">VER 1.2.0</span>
+        <span class="title-ver">VER 1.3.0</span>
         <div id="cloud-info"></div>
       </div>
     </div>
@@ -243,7 +244,7 @@
 
   <div id="pause" class="screen hidden"><div class="title-inner"><h1>PAUSED</h1><p id="pause-stats" class="tip"></p><button id="btn-resume">继续 RESUME</button><button id="btn-journal">调查档案 FILES</button><button id="btn-load2">读取存档 LOAD</button><button id="btn-pause-tutorial">操作教程 CONTROLS</button><button class="btn-settings">设置 SETTINGS</button><button id="btn-title2">返回标题 TITLE</button></div></div>
   <div id="gameover" class="screen hidden"><div class="title-inner"><h1 class="red">YOU ARE DEAD</h1><button id="btn-retry">从检查点继续 RETRY</button><button id="btn-load3">读取存档 LOAD</button><button id="btn-title">返回标题 TITLE</button></div></div>
-  <div id="victory" class="screen hidden"><div class="title-inner"><h1>THE BELLS ARE SILENT</h1><h2>钟 声 停 了</h2><div id="rank-wrap">RANK <span id="rank">A</span></div><p id="victory-stats"></p><button id="btn-again">再玩一次 PLAY AGAIN</button></div></div>
+  <div id="victory" class="screen hidden"><div class="title-inner"><h1>THE BELLS ARE SILENT</h1><h2>钟 声 停 了</h2><div id="rank-wrap">RANK <span id="rank">A</span></div><p id="victory-stats"></p><div class="victory-btns"><button id="btn-ngplus">开启二周目 NEW GAME+</button><button id="btn-again">返回标题 TITLE</button></div></div></div>
   <div id="loading" class="screen"><div class="title-inner"><p>LOADING…</p></div></div>
 
 </body>
