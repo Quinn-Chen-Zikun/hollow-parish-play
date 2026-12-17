@@ -7,8 +7,8 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <title>Hollow Parish — 空洞教区</title>
   <link rel="icon" href="data:," />
-  <script type="module" crossorigin src="./assets/index-qKmo-FrF.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-agnm8yV6.css">
+  <script type="module" crossorigin src="./assets/index-pIpvTc4L.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BrJ-luy7.css">
 </head>
 <body>
   <div id="game"></div>
@@ -38,6 +38,14 @@
     <div id="save-msg">✦ 进度已保存</div>
     <canvas id="minimap" width="160" height="160"></canvas>
     <div id="fps" class="hidden"></div>
+    <div id="radio-codec" class="hidden" aria-live="polite">
+      <div id="rc-badge">HQ</div>
+      <div class="rc-body">
+        <div class="rc-head"><span id="rc-speaker">总部调度</span><span id="rc-role">SECURE CH-04</span></div>
+        <div id="rc-text"></div>
+      </div>
+    </div>
+    <div id="zone-banner" aria-hidden="true"><div id="zb-title"></div><div id="zb-sub"></div></div>
     <div id="aim-badge" class="hidden">精确变焦 · E 取消 · 轻点/空格射击</div>
     <div id="lock-hint" class="hidden">轻点画面锁定单指触控板视角 · 空格/J 可直接射击 · 按 L 切免锁</div>
     <div id="keys-hint">Tab 手提箱 · V 小刀 · H 回复 · G 投掷</div>
@@ -122,6 +130,21 @@
     </div>
   </div>
 
+  <!-- Lore Document Reader & Field Journal -->
+  <div id="lore-modal" class="overlay hidden">
+    <div class="lore-wrap">
+      <div class="lore-head">
+        <div><div class="lore-h-title">调查档案 · FIELD JOURNAL</div><div id="lore-count">已收录 0 / 15</div></div>
+        <div class="lore-h-btns">
+          <button id="lore-back-list" type="button">目录 ☰</button>
+          <button id="lore-close" type="button">关闭 (Esc)</button>
+        </div>
+      </div>
+      <div id="lore-list" class="hidden"></div>
+      <div id="lore-doc"></div>
+    </div>
+  </div>
+
   <!-- Field Manual / Interactive Controls Tutorial -->
   <div id="tutorial" class="overlay hidden"></div>
 
@@ -172,7 +195,7 @@
         </div>
       </div>
       <div class="title-footer-left">
-        <span class="title-ver">VER 1.0.1</span>
+        <span class="title-ver">VER 1.1.0</span>
         <div id="cloud-info"></div>
       </div>
     </div>
@@ -217,7 +240,7 @@
     </div>
   </div>
 
-  <div id="pause" class="screen hidden"><div class="title-inner"><h1>PAUSED</h1><p id="pause-stats" class="tip"></p><button id="btn-resume">继续 RESUME</button><button id="btn-load2">读取存档 LOAD</button><button id="btn-pause-tutorial">操作教程 CONTROLS</button><button class="btn-settings">设置 SETTINGS</button><button id="btn-title2">返回标题 TITLE</button></div></div>
+  <div id="pause" class="screen hidden"><div class="title-inner"><h1>PAUSED</h1><p id="pause-stats" class="tip"></p><button id="btn-resume">继续 RESUME</button><button id="btn-journal">调查档案 FILES</button><button id="btn-load2">读取存档 LOAD</button><button id="btn-pause-tutorial">操作教程 CONTROLS</button><button class="btn-settings">设置 SETTINGS</button><button id="btn-title2">返回标题 TITLE</button></div></div>
   <div id="gameover" class="screen hidden"><div class="title-inner"><h1 class="red">YOU ARE DEAD</h1><button id="btn-retry">从检查点继续 RETRY</button><button id="btn-load3">读取存档 LOAD</button><button id="btn-title">返回标题 TITLE</button></div></div>
   <div id="victory" class="screen hidden"><div class="title-inner"><h1>THE BELLS ARE SILENT</h1><h2>钟 声 停 了</h2><div id="rank-wrap">RANK <span id="rank">A</span></div><p id="victory-stats"></p><button id="btn-again">再玩一次 PLAY AGAIN</button></div></div>
   <div id="loading" class="screen"><div class="title-inner"><p>LOADING…</p></div></div>
